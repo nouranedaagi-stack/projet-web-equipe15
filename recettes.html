@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruityBloom. | Toutes les Recettes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ÉCRAN D'AUTHENTIFICATION OBLIGATOIRE AVANT TOUT -->
+        <div id="auth-gate">
+        <div class="auth-card">
+            <div class="logo" style="margin-bottom:0.5rem;">Fruity<span>Bloom.</span></div>
+            <h2>🔐 Connexion Sécurisée</h2>
+            <p>Créez votre accès personnel (Nom en lettres uniquement + Mot de passe fort).</p>
+            <form id="form-auth" novalidate>
+                <div class="champ"><label>Nom &amp; Prénom (Lettres uniquement) *</label><input type="text" id="auth-nom" placeholder="Ex: Youssef Ben Ali" required></div>
+                <div class="champ"><label>Mot de passe (Min 6 car. : Lettre + Chiffre + Symbole) *</label><input type="password" id="auth-pass" placeholder="Ex: Bloom@2026" required></div>
+                <div class="champ"><label>Allergie alimentaire (sécurité)</label>
+                    <select id="auth-alerg">
+                        <option value="aucune">Aucune allergie</option>
+                        <option value="fraise">Allergie aux Fraises</option>
+                        <option value="kiwi">Allergie au Kiwi</option>
+                        <option value="lait">Intolérance au Lactose (Lait)</option>
+                        <option value="fruits à coque">Allergie aux Fruits à coque</option>
+                    </select>
+                </div>
+                <p id="auth-err" style="color:#ff5e7e; font-size:0.8rem; font-weight:600; margin-bottom:0.5rem;"></p>
+                <button type="submit" class="btn-coral" style="width:100%; margin-top:0.3rem;">Valider &amp; Entrer →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HEADER STRUCTURÉ + RESPONSIVE TÉLÉPHONE -->
+    <header>
+        <a href="index.html" class="logo">Fruity<span>Bloom.</span></a>
+        <button type="button" id="btn-burger" class="menu-burger">☰ Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="jus.html">Nos Jus (8)</a></li>
+                <li><a href="smoothies.html">Smoothies (8)</a></li>
+                <li><a href="recettes.html" class="actif">Recettes &amp; Sport</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button type="button" id="btn-theme" class="btn-pill">☀️ Thème</button>
+            <button type="button" id="btn-auth" class="btn-pill" title="Déconnexion">🔐 Compte</button>
+            <button type="button" id="btn-panier" class="btn-coral">🛒 <span id="nb-panier">0</span> · <span id="cout-header">0.00 DT</span></button>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL PAR SECTIONS -->
+    <main>
+        <section>
+            <div class="titre-section"><h1>Toutes Nos <span>Recettes &amp; Calories</span></h1></div>
+        <div class="barre-outils">
+            <input type="text" id="search-bar" class="search-input" onkeyup="filtrer()" placeholder="🔍 Rechercher un jus, fruit, recette...">
+            <select id="select-allergie" class="allergie-select">
+                <option value="aucune">🛡️ Mon profil allergie</option>
+                <option value="fraise">🚫 Bloquer : Fraise</option>
+                <option value="kiwi">🚫 Bloquer : Kiwi</option>
+                <option value="lait">🚫 Bloquer : Lait / Lactose</option>
+                <option value="fruits à coque">🚫 Bloquer : Noix / Pistache</option>
+            </select>
+        </div>
+            <div class="grille-split"><article class="carte-split" data-cat="agrumes">
+        <img src="images/juice-orange-3d.webp" alt="Sunshine Orange & Ananas" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 5 min</span>
+                    <span class="badge-kcal">🔥 115 kcal</span>
+                </div>
+                <h3>Sunshine Orange & Ananas</h3>
+                <p class="sous-titre">Jus tropical pressé à froid, riche en vitamine C.</p>
+                <ul class="liste-compo"><li>2 oranges Maltaises (180 ml)</li><li>2 tranches d'ananas frais (100 g)</li><li>1/2 citron vert pressé (15 ml)</li><li>Zeste d'orange bio</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">88%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:88%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">7.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Sunshine Orange & Ananas', 7.5, 115, 'agrumes')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="exotique">
+        <img src="images/juice-kiwi-3d.webp" alt="Kiwi Green Detox" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 7 min</span>
+                    <span class="badge-kcal">🔥 120 kcal</span>
+                </div>
+                <h3>Kiwi Green Detox</h3>
+                <p class="sous-titre">Boisson verte acidulée idéale après le sport.</p>
+                <ul class="liste-compo"><li>2 kiwis mûrs épluchés (140 g)</li><li>1 pomme verte Granny (110 g)</li><li>8 feuilles de menthe fraîche (5 g)</li><li>50 ml d'eau glacée</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">82%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:82%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">8.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Kiwi Green Detox', 8.5, 120, 'kiwi')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="rouges">
+        <img src="images/juice-strawberry-3d.webp" alt="Ruby Strawberry Press" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 5 min</span>
+                    <span class="badge-kcal">🔥 105 kcal</span>
+                </div>
+                <h3>Ruby Strawberry Press</h3>
+                <p class="sous-titre">Douceur pure des fraises fraîches du Cap Bon.</p>
+                <ul class="liste-compo"><li>200 g de fraises fraîches</li><li>1 c.à.c de miel d'oranger (5 g)</li><li>60 ml d'eau minérale fraîche</li><li>2 glaçons pilés</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">91%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:91%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">8.00 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Ruby Strawberry Press', 8.0, 105, 'fraise')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="rouges">
+        <img src="images/juice-blueberry-3d.webp" alt="Blueberry Velvet Juice" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 130 kcal</span>
+                </div>
+                <h3>Blueberry Velvet Juice</h3>
+                <p class="sous-titre">Concentré antioxydant aux myrtilles sauvages.</p>
+                <ul class="liste-compo"><li>150 g de myrtilles fraîches</li><li>100 ml de jus de pomme pur</li><li>1/2 citron jaune (15 ml)</li><li>Feuille de basilic frais</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">86%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:86%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">9.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Blueberry Velvet Juice', 9.5, 130, 'aucune')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="rouges">
+        <img src="images/fruits-rouges.png" alt="Berry Splash Royal" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 145 kcal</span>
+                </div>
+                <h3>Berry Splash Royal</h3>
+                <p class="sous-titre">Cocktail vitaminé framboises, mûres, myrtilles et fraises.</p>
+                <ul class="liste-compo"><li>80 g framboises & 70 g myrtilles</li><li>60 g de fraises & 40 g mûres</li><li>120 ml de jus de grenade</li><li>1 c.à.c de graines de chia</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">94%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:94%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">10.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Berry Splash Royal', 10.5, 145, 'fraise')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="exotique">
+        <img src="images/juice-orange-3d.webp" alt="Mango Citron Gingembre" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 135 kcal</span>
+                </div>
+                <h3>Mango Citron Gingembre</h3>
+                <p class="sous-titre">Boost immunitaire épicé au gingembre frais.</p>
+                <ul class="liste-compo"><li>160 g de mangue mûre</li><li>1 orange pressée (90 ml)</li><li>10 g de gingembre frais râpé</li><li>1 pincée de curcuma</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">79%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:79%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">9.00 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Mango Citron Gingembre', 9.0, 135, 'agrumes')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/pistache-choco.png" alt="Pistache Choco Deluxe" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 8 min</span>
+                    <span class="badge-kcal">🔥 340 kcal</span>
+                </div>
+                <h3>Pistache Choco Deluxe</h3>
+                <p class="sous-titre">Glace pistache, coulis chocolat, chantilly, fraise, kiwi et noix.</p>
+                <ul class="liste-compo"><li>120 g glace artisanale pistache</li><li>150 ml lait entier froid</li><li>25 g chocolat noir fondu & noix</li><li>Garniture chantilly, fraise & kiwi</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">96%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:96%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">13.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Pistache Choco Deluxe', 13.5, 340, 'fruits à coque, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/fraise-creme.png" alt="Fraise Velours Chantilly" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 290 kcal</span>
+                </div>
+                <h3>Fraise Velours Chantilly</h3>
+                <p class="sous-titre">Milkshake crémeux aux fraises fraîches et chantilly montée.</p>
+                <ul class="liste-compo"><li>170 g de fraises fraîches</li><li>140 ml de lait glacé</li><li>35 g de crème chantilly</li><li>Éclats de biscuits croquants</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">92%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:92%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Fraise Velours Chantilly', 11.5, 290, 'fraise, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/chocolat-glace.png" alt="Choco Frappé Chantilly" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 7 min</span>
+                    <span class="badge-kcal">🔥 320 kcal</span>
+                </div>
+                <h3>Choco Frappé Chantilly</h3>
+                <p class="sous-titre">Frappé glacé au cacao pur, nappage chocolat et chantilly.</p>
+                <ul class="liste-compo"><li>2 boules glace chocolat (110 g)</li><li>150 ml de lait froid</li><li>30 ml de sauce chocolat noir</li><li>Dôme chantilly & pépites</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">89%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:89%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Choco Frappé Chantilly', 11.5, 320, 'lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="smoothie">
+        <img src="images/fraise-banane.png" alt="Fraise Banane Sport" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 5 min</span>
+                    <span class="badge-kcal">🔥 210 kcal</span>
+                </div>
+                <h3>Fraise Banane Sport</h3>
+                <p class="sous-titre">Smoothie énergétique riche en potassium pour la récupération.</p>
+                <ul class="liste-compo"><li>130 g de fraises mûres</li><li>1 banane fraîche (110 g)</li><li>100 g de yaourt grec nature</li><li>1 c.à.c de miel pur</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">87%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:87%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">10.00 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Fraise Banane Sport', 10.0, 210, 'fraise, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/milkshake-fraise.png" alt="Strawberry Milkshake 3D" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 5 min</span>
+                    <span class="badge-kcal">🔥 280 kcal</span>
+                </div>
+                <h3>Strawberry Milkshake 3D</h3>
+                <p class="sous-titre">Douceur rose et onctueuse aux fraises entières.</p>
+                <ul class="liste-compo"><li>180 g de fraises fraîches</li><li>150 ml de lait entier</li><li>60 g glace vanille Bourbon</li><li>Coulis de fraise maison</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">85%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:85%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Strawberry Milkshake 3D', 11.5, 280, 'fraise, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="cocktail">
+        <img src="images/fruits-rouges.png" alt="Fruits Rouges Énergie" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 165 kcal</span>
+                </div>
+                <h3>Fruits Rouges Énergie</h3>
+                <p class="sous-titre">Explosion glacée de fruits des bois sans crème.</p>
+                <ul class="liste-compo"><li>90 g framboises & 70 g myrtilles</li><li>60 g de fraises fraîches</li><li>120 ml de jus de pomme bio</li><li>Glaçons pilés</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">90%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:90%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">12.00 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Fruits Rouges Énergie', 12.0, 165, 'fraise')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="agrumes">
+        <img src="images/juice-kiwi-3d.webp" alt="Citron Menthe Glacé" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 4 min</span>
+                    <span class="badge-kcal">🔥 85 kcal</span>
+                </div>
+                <h3>Citron Menthe Glacé</h3>
+                <p class="sous-titre">Citronnade tunisienne fraîche aux feuilles de menthe.</p>
+                <ul class="liste-compo"><li>2 citrons frais pressés (70 ml)</li><li>15 feuilles de menthe fraîche</li><li>150 ml d'eau minérale glacée</li><li>1 c.à.c de sirop d'agave</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">93%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:93%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">6.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Citron Menthe Glacé', 6.5, 85, 'agrumes')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="rouges">
+        <img src="images/juice-strawberry-3d.webp" alt="Grenade Rubis Bio" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 140 kcal</span>
+                </div>
+                <h3>Grenade Rubis Bio</h3>
+                <p class="sous-titre">Jus pur de grenades de Gabès pressées à la minute.</p>
+                <ul class="liste-compo"><li>2 grenades fraîches (200 ml)</li><li>1 filet de jus de citron</li><li>Glaçons pilés</li><li>Zeste de citron vert</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">90%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:90%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">9.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Grenade Rubis Bio', 9.5, 140, 'aucune')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="smoothie">
+        <img src="images/juice-blueberry-3d.webp" alt="Myrtille Protéine Gym" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 260 kcal</span>
+                </div>
+                <h3>Myrtille Protéine Gym</h3>
+                <p class="sous-titre">Smoothie hyper-protéiné idéal après la musculation.</p>
+                <ul class="liste-compo"><li>140 g de myrtilles fraîches</li><li>150 ml lait d'amande ou entier</li><li>25 g flocons d'avoine & chia</li><li>1 c.à.c de miel pur</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">91%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:91%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">12.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Myrtille Protéine Gym', 12.5, 260, 'lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="cocktail">
+        <img src="images/juice-orange-3d.webp" alt="Tropical Passion Cocktail" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 5 min</span>
+                    <span class="badge-kcal">🔥 155 kcal</span>
+                </div>
+                <h3>Tropical Passion Cocktail</h3>
+                <p class="sous-titre">Cocktail sans alcool fruit de la passion, mangue et orange.</p>
+                <ul class="liste-compo"><li>2 fruits de la passion frais</li><li>100 g de mangue glacée</li><li>100 ml jus d'orange pressé</li><li>Feuilles de menthe</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">88%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:88%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.00 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Tropical Passion Cocktail', 11.0, 155, 'agrumes')">+ Ajouter</button>
+            </div>
+        </div>
+    </article></div>
+        </section>
+    </main>
+
+    <!-- PANIER + BARRE DE NIVEAU + CALORIES SPORTIFS -->
+    <aside id="drawer" class="drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+            <h3>🛒 Votre Panier</h3>
+            <button type="button" id="fermer-panier" class="btn-mini">✕</button>
+        </div>
+        <div class="niveau-box">
+            <span id="txt-niveau">Plus que 30.00 DT pour la livraison gratuite</span>
+            <div class="barre-fond"><div id="barre-niveau" class="barre-remplissage"></div></div>
+        </div>
+        <div id="liste-panier" style="flex:1; overflow-y:auto;"></div>
+                <div style="padding-top:0.7rem; border-top:1px solid var(--border);">
+            <div style="display:flex; gap:0.35rem; margin-bottom:0.5rem;">
+                <input type="text" id="inp-promo" placeholder="Code promo : BLOOM10" style="padding:0.35rem 0.6rem; font-size:0.8rem;">
+                <button type="button" class="btn-mini" onclick="appliquerPromo()">OK</button>
+            </div>
+            <p style="font-size:0.88rem; color:var(--green); font-weight:700;">🏃 Apport Sportif : <span id="total-kcal">0 kcal</span></p>
+            <p style="font-size:1.08rem; font-weight:700; margin:0.35rem 0 0.65rem;">Total : <span id="total-panier" style="color:var(--coral);">0.00 DT</span></p>
+            <button type="button" id="btn-valider" class="btn-coral" style="width:100%;">Valider la commande</button>
+        </div>
+    </aside>
+
+    <!-- BOUTON REMONTER EN HAUT (TOUT REDEVIENT VISIBLE) -->
+    <button type="button" id="btn-top" class="btn-coral" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ Haut</button>
+
+    <!-- CHATBOT -->
+    <button type="button" id="btn-chat" class="btn-coral chat-btn">💬 FruityBot</button>
+    <div id="chat-box" class="chat-box">
+        <div class="chat-head"><span>FruityBot</span><span style="cursor:pointer" onclick="fermerChat()">✕</span></div>
+        <div id="chat-msgs" class="chat-msgs"><div class="msg-b">Bienvenue ! Choisis tes options (Taille, Sucre), vote sur les sondages ou vérifie tes calories sportifs 😊</div></div>
+        <form id="form-chat" class="chat-form">
+            <input type="text" id="inp-chat" placeholder="Votre question...">
+            <button type="submit" class="btn-mini">OK</button>
+        </form>
+    </div>
+
+    <!-- FOOTER STRUCTURÉ -->
+    <footer>
+        <p><strong>FruityBloom.</strong> — Bar à Jus Frais, Smoothies &amp; Nutrition Sportive</p>
+        <p style="margin-top:0.3rem;">&copy; 2026 Avenue Habib Bourguiba, Tunis | Projet Web L2BC ESEN</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

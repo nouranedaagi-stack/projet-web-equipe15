@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FruityBloom. | Accueil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+        <div id="auth-gate">
+        <div class="auth-card">
+            <div class="logo" style="margin-bottom:0.5rem;">Fruity<span>Bloom.</span></div>
+            <h2>🔐 Connexion Sécurisée</h2>
+            <p>Créez votre accès personnel (Nom en lettres uniquement + Mot de passe fort).</p>
+            <form id="form-auth" novalidate>
+                <div class="champ"><label>Nom &amp; Prénom (Lettres uniquement) *</label><input type="text" id="auth-nom" placeholder="Ex: Youssef Ben Ali" required></div>
+                <div class="champ"><label>Mot de passe (Min 6 car. : Lettre + Chiffre + Symbole) *</label><input type="password" id="auth-pass" placeholder="Ex: Bloom@2026" required></div>
+                <div class="champ"><label>Allergie alimentaire (sécurité)</label>
+                    <select id="auth-alerg">
+                        <option value="aucune">Aucune allergie</option>
+                        <option value="fraise">Allergie aux Fraises</option>
+                        <option value="kiwi">Allergie au Kiwi</option>
+                        <option value="lait">Intolérance au Lactose (Lait)</option>
+                        <option value="fruits à coque">Allergie aux Fruits à coque</option>
+                    </select>
+                </div>
+                <p id="auth-err" style="color:#ff5e7e; font-size:0.8rem; font-weight:600; margin-bottom:0.5rem;"></p>
+                <button type="submit" class="btn-coral" style="width:100%; margin-top:0.3rem;">Valider &amp; Entrer →</button>
+            </form>
+        </div>
+    </div>
+
+  
+    <header>
+        <a href="index.html" class="logo">Fruity<span>Bloom.</span></a>
+        <button type="button" id="btn-burger" class="menu-burger">☰ Menu</button>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html" class="actif">Accueil</a></li>
+                <li><a href="jus.html">Nos Jus (8)</a></li>
+                <li><a href="smoothies.html">Smoothies (8)</a></li>
+                <li><a href="recettes.html">Recettes &amp; Sport</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <button type="button" id="btn-theme" class="btn-pill">☀️ Thème</button>
+            <button type="button" id="btn-auth" class="btn-pill" title="Déconnexion">🔐 Compte</button>
+            <button type="button" id="btn-panier" class="btn-coral">🛒 <span id="nb-panier">0</span> · <span id="cout-header">0.00 DT</span></button>
+        </div>
+    </header>
+
+  
+    <main>
+        <section class="hero">
+            <div>
+                <h1>L'art du jus frais en <span>couleurs &amp; énergie.</span></h1>
+                <p>Recettes détaillées, options sur-mesure (taille &amp; sucre), sondages en direct et suivi des calories pour sportifs.</p>
+                <div style="display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center;">
+                    <a href="jus.html" class="btn-coral">🍊 Nos 6 Jus</a>
+                    <a href="smoothies.html" class="btn-pill">🥤 Nos 6 Smoothies</a>
+                    <a href="recettes.html" class="btn-pill">📖 Toutes les Recettes</a>
+                </div>
+            </div>
+            <img src="images/fraise-creme.png" alt="Fraise Velours Chantilly">
+        </section>
+        <section>
+            <div class="titre-section"><h2>🔥 Nouveautés &amp; Sondage en Direct</h2></div>
+        <div class="barre-outils">
+            <input type="text" id="search-bar" class="search-input" onkeyup="filtrer()" placeholder="🔍 Rechercher un jus, fruit, recette...">
+            <select id="select-allergie" class="allergie-select">
+                <option value="aucune">🛡️ Mon profil allergie</option>
+                <option value="fraise">🚫 Bloquer : Fraise</option>
+                <option value="kiwi">🚫 Bloquer : Kiwi</option>
+                <option value="lait">🚫 Bloquer : Lait / Lactose</option>
+                <option value="fruits à coque">🚫 Bloquer : Noix / Pistache</option>
+            </select>
+        </div>
+            <div class="grille-split"><article class="carte-split" data-cat="rouges">
+        <img src="images/fruits-rouges.png" alt="Berry Splash Royal" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 145 kcal</span>
+                </div>
+                <h3>Berry Splash Royal</h3>
+                <p class="sous-titre">Cocktail vitaminé framboises, mûres, myrtilles et fraises.</p>
+                <ul class="liste-compo"><li>80 g framboises & 70 g myrtilles</li><li>60 g de fraises & 40 g mûres</li><li>120 ml de jus de grenade</li><li>1 c.à.c de graines de chia</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">94%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:94%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">10.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Berry Splash Royal', 10.5, 145, 'fraise')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/pistache-choco.png" alt="Pistache Choco Deluxe" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 8 min</span>
+                    <span class="badge-kcal">🔥 340 kcal</span>
+                </div>
+                <h3>Pistache Choco Deluxe</h3>
+                <p class="sous-titre">Glace pistache, coulis chocolat, chantilly, fraise, kiwi et noix.</p>
+                <ul class="liste-compo"><li>120 g glace artisanale pistache</li><li>150 ml lait entier froid</li><li>25 g chocolat noir fondu & noix</li><li>Garniture chantilly, fraise & kiwi</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">96%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:96%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">13.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Pistache Choco Deluxe', 13.5, 340, 'fruits à coque, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/fraise-creme.png" alt="Fraise Velours Chantilly" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 6 min</span>
+                    <span class="badge-kcal">🔥 290 kcal</span>
+                </div>
+                <h3>Fraise Velours Chantilly</h3>
+                <p class="sous-titre">Milkshake crémeux aux fraises fraîches et chantilly montée.</p>
+                <ul class="liste-compo"><li>170 g de fraises fraîches</li><li>140 ml de lait glacé</li><li>35 g de crème chantilly</li><li>Éclats de biscuits croquants</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">92%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:92%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Fraise Velours Chantilly', 11.5, 290, 'fraise, lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article><article class="carte-split" data-cat="milkshake">
+        <img src="images/chocolat-glace.png" alt="Choco Frappé Chantilly" class="carte-img">
+        <div class="carte-body">
+            <div>
+                <div class="badges">
+                    <span class="badge-temps">⏱ 7 min</span>
+                    <span class="badge-kcal">🔥 320 kcal</span>
+                </div>
+                <h3>Choco Frappé Chantilly</h3>
+                <p class="sous-titre">Frappé glacé au cacao pur, nappage chocolat et chantilly.</p>
+                <ul class="liste-compo"><li>2 boules glace chocolat (110 g)</li><li>150 ml de lait froid</li><li>30 ml de sauce chocolat noir</li><li>Dôme chantilly & pépites</li></ul>
+            </div>
+            <div class="options-jus">
+                <select class="opt-sel opt-taille">
+                    <option value="Moyen (M)">🥤 Moyen (M)</option>
+                    <option value="Grand (L)">🥤 Grand (L) +2 DT</option>
+                </select>
+                <select class="opt-sel opt-sucre">
+                    <option value="Sans sucre">🍯 Sans sucre</option>
+                    <option value="Miel bio">🐝 Miel bio</option>
+                    <option value="Glaçons +">🧊 Extra glaçons</option>
+                </select>
+            </div>
+            <div class="sondage-box">
+                <div class="sondage-top">
+                    <span>📊 Popularité : <strong class="pct-val">89%</strong></span>
+                    <div>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, 5)">▲ Monter</button>
+                        <button type="button" class="btn-vote" onclick="voterSondage(this, -5)">▼ Baisser</button>
+                    </div>
+                </div>
+                <div class="sondage-jauge"><div class="sondage-fill" style="width:89%;"></div></div>
+            </div>
+            <div class="carte-footer">
+                <span class="prix">11.50 DT</span>
+                <button type="button" class="btn-coral" onclick="ajouterPanier(this, 'Choco Frappé Chantilly', 11.5, 320, 'lait')">+ Ajouter</button>
+            </div>
+        </div>
+    </article></div>
+        </section>
+    </main>
+
+    <!-- PANIER + BARRE DE NIVEAU + CALORIES SPORTIFS -->
+    <aside id="drawer" class="drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem;">
+            <h3>🛒 Votre Panier</h3>
+            <button type="button" id="fermer-panier" class="btn-mini">✕</button>
+        </div>
+        <div class="niveau-box">
+            <span id="txt-niveau">Plus que 30.00 DT pour la livraison gratuite</span>
+            <div class="barre-fond"><div id="barre-niveau" class="barre-remplissage"></div></div>
+        </div>
+        <div id="liste-panier" style="flex:1; overflow-y:auto;"></div>
+                <div style="padding-top:0.7rem; border-top:1px solid var(--border);">
+            <div style="display:flex; gap:0.35rem; margin-bottom:0.5rem;">
+                <input type="text" id="inp-promo" placeholder="Code promo : BLOOM10" style="padding:0.35rem 0.6rem; font-size:0.8rem;">
+                <button type="button" class="btn-mini" onclick="appliquerPromo()">OK</button>
+            </div>
+            <p style="font-size:0.88rem; color:var(--green); font-weight:700;">🏃 Apport Sportif : <span id="total-kcal">0 kcal</span></p>
+            <p style="font-size:1.08rem; font-weight:700; margin:0.35rem 0 0.65rem;">Total : <span id="total-panier" style="color:var(--coral);">0.00 DT</span></p>
+            <button type="button" id="btn-valider" class="btn-coral" style="width:100%;">Valider la commande</button>
+        </div>
+    </aside>
+
+    <!-- BOUTON REMONTER EN HAUT (TOUT REDEVIENT VISIBLE) -->
+    <button type="button" id="btn-top" class="btn-coral" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆ Haut</button>
+
+    <!-- CHATBOT -->
+    <button type="button" id="btn-chat" class="btn-coral chat-btn">💬 FruityBot</button>
+    <div id="chat-box" class="chat-box">
+        <div class="chat-head"><span>FruityBot</span><span style="cursor:pointer" onclick="fermerChat()">✕</span></div>
+        <div id="chat-msgs" class="chat-msgs"><div class="msg-b">Bienvenue ! Choisis tes options (Taille, Sucre), vote sur les sondages ou vérifie tes calories sportifs 😊</div></div>
+        <form id="form-chat" class="chat-form">
+            <input type="text" id="inp-chat" placeholder="Votre question...">
+            <button type="submit" class="btn-mini">OK</button>
+        </form>
+    </div>
+
+    <footer>
+        <p><strong>FruityBloom.</strong> — Bar à Jus Frais, Smoothies &amp; Nutrition Sportive</p>
+        <p style="margin-top:0.3rem;">&copy; 2026 Avenue Habib Bourguiba, Tunis | Projet Web L2BC ESEN</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
